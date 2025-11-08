@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dakshome Booking Report</title>
+</head>
+<body>
+<h1>Dakshome Booking Report</h1>
+
+<table border="1" cellpadding="5" cellspacing="0">
+<tr>
+    <th>Guest</th>
+    <th>Room</th>
+    <th>Check-in</th>
+    <th>Check-out</th>
+    <th>Status</th>
+    <th>Paid</th>
+</tr>
+{% for d in data %}
+<tr>
+    <td>{{d['Guest']}}</td>
+    <td>{{d['Room']}}</td>
+    <td>{{d['Check-in']}}</td>
+    <td>{{d['Check-out']}}</td>
+    <td>{{d['Status']}}</td>
+    <td>{{d['Paid']}}</td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<a href="{{ url_for('index') }}">Back to Dashboard</a>
+</body>
+</html>
+

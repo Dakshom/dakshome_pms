@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dakshome Kitchen Orders</title>
+</head>
+<body>
+<h1>Dakshome Kitchen Orders</h1>
+
+<form method="post">
+Booking ID: <input type="text" name="booking_id" required>
+Order Items: <input type="text" name="order_items" required>
+<button type="submit">Add Order</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0">
+<tr>
+    <th>Order ID</th>
+    <th>Booking ID</th>
+    <th>Items</th>
+    <th>Status</th>
+    <th>Update</th>
+</tr>
+{% for o in orders %}
+<tr>
+    <td>{{o.id}}</td>
+    <td>{{o.booking_id}}</td>
+    <td>{{o.order_items}}</td>
+    <td>{{o.status}}</td>
+    <td>
+        <a href="{{ url_for('update_order', order_id=o.id, status='Cooking') }}">Cooking</a> |
+        <a href="{{ url_for('update_order', order_id=o.id, status='Served') }}">Served</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<a href="{{ url_for('index') }}">Back to Dashboard</a>
+</body>
+</html>
+

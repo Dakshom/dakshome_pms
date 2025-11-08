@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dakshome PMS Dashboard</title>
+</head>
+<body>
+<h1>Welcome to Dakshome PMS</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+<tr>
+    <th>Guest</th>
+    <th>Room</th>
+    <th>Check-in</th>
+    <th>Check-out</th>
+    <th>Status</th>
+    <th>Paid</th>
+    <th>Actions</th>
+</tr>
+{% for b in bookings %}
+<tr>
+    <td>{{b.guest_name}}</td>
+    <td>{{b.room_number}}</td>
+    <td>{{b.checkin_date}}</td>
+    <td>{{b.checkout_date}}</td>
+    <td>{{b.checkin_status}}</td>
+    <td>{{b.paid_status}}</td>
+    <td>
+        <a href="{{ url_for('generate_qr', booking_id=b.id) }}">QR</a> |
+        <a href="{{ url_for('mark_paid', booking_id=b.id) }}">Paid</a> |
+        <a href="{{ url_for('checkout', booking_id=b.id) }}">Checkout</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<a href="{{ url_for('kitchen') }}">Kitchen Orders</a> | 
+<a href="{{ url_for('report') }}">Reports</a>
+</body>
+</html>
+
